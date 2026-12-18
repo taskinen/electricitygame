@@ -55,14 +55,11 @@ export function createGauge(): Gauge {
     const [x2, y2] = point(f, R - 9);
     dial.append(s('path', { class: 'gauge-tick', d: `M${x1} ${y1}L${x2} ${y2}` }));
   }
-  for (const f of [SHED_BELOW, F_NOMINAL, TRIP_ABOVE]) {
+  // No label at 50: the needle rests there, and the readout below shows the value.
+  for (const f of [SHED_BELOW, TRIP_ABOVE]) {
     const [x, y] = point(f, R - 22);
     dial.append(
-      s(
-        'text',
-        { class: 'gauge-label', x, y: y + 4, 'text-anchor': 'middle' },
-        num(f, f === 50 ? 0 : 1),
-      ),
+      s('text', { class: 'gauge-label', x, y: y + 4, 'text-anchor': 'middle' }, num(f, 1)),
     );
   }
   dial.append(needle, s('circle', { class: 'gauge-hub', cx: CX, cy: CY, r: 7 }));
