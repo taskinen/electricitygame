@@ -1,0 +1,476 @@
+/*
+ * The city scene. Colours that follow the time of day and the season are set
+ * as custom properties on the root by src/ui/scene/palette.ts; the scene looks
+ * the same in the light and the dark theme.
+ */
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1000 / 328;
+  background: var(--sky-bottom, #cfe7fa);
+}
+
+.scene .hill-far {
+  fill: var(--hill-far);
+}
+.scene .hill-near {
+  fill: var(--hill-near);
+}
+.scene .ground {
+  fill: var(--ground);
+}
+.scene .water {
+  fill: var(--water);
+}
+.scene .mud {
+  fill: var(--mud);
+}
+.scene .road,
+.scene .tarmac {
+  fill: var(--road);
+}
+.scene .road-line {
+  stroke: var(--road-line);
+  stroke-width: 1;
+  stroke-dasharray: 8 8;
+}
+
+/* Sky */
+
+.scene .stars circle {
+  fill: #fff;
+}
+.scene .sun-disc {
+  fill: #ffd84a;
+}
+.scene .sun-glow {
+  fill: #ffe98a;
+  opacity: 0.35;
+}
+.scene .moon-disc {
+  fill: #f1f3f8;
+}
+.scene .moon-mark {
+  fill: #cfd5e2;
+}
+.scene .cloud {
+  fill: var(--cloud);
+}
+
+.scene .precip {
+  display: none;
+}
+.scene .precip.on {
+  display: inline;
+}
+.scene .drop {
+  stroke: #9db7d4;
+  stroke-width: 1.2;
+  animation: scene-rain 0.75s linear infinite;
+}
+.scene .flake {
+  display: none;
+  fill: #fff;
+  animation: scene-snow 3.2s linear infinite;
+}
+.scene .precip.snowing .flake {
+  display: inline;
+}
+.scene .precip.snowing .drop {
+  display: none;
+}
+
+@keyframes scene-rain {
+  to {
+    transform: translate(-150px, 430px);
+  }
+}
+@keyframes scene-snow {
+  to {
+    transform: translate(-40px, 420px);
+  }
+}
+
+/* Buildings */
+
+.scene .wall-a {
+  fill: var(--bldg-a);
+}
+.scene .wall-b {
+  fill: var(--bldg-b);
+}
+.scene .wall-c {
+  fill: var(--bldg-c);
+}
+.scene .wall-d {
+  fill: var(--bldg-d);
+}
+.scene .roof {
+  fill: var(--roof);
+}
+.scene .roof-line {
+  fill: none;
+  stroke: var(--roof);
+  stroke-width: 2.5;
+}
+.scene .concrete {
+  fill: var(--concrete);
+}
+.scene .metal,
+.scene .container {
+  fill: var(--metal);
+}
+.scene .tower,
+.scene .dome,
+.scene .tank,
+.scene .heat-tank {
+  fill: var(--tower);
+}
+.scene .stack {
+  fill: var(--concrete);
+}
+.scene .band {
+  fill: var(--band);
+}
+.scene .bio-stripe {
+  fill: var(--src-biomass);
+}
+.scene .pile-coal {
+  fill: var(--pile-coal);
+}
+.scene .pile-wood {
+  fill: var(--pile-wood);
+}
+.scene .conveyor,
+.scene .tank-leg,
+.scene .pipe {
+  fill: none;
+  stroke: var(--metal);
+  stroke-width: 2;
+}
+.scene .trunk {
+  fill: var(--pile-wood);
+}
+.scene .spruce {
+  fill: var(--tree);
+}
+
+.scene .win {
+  fill: var(--win-off);
+}
+.scene .win.lit {
+  fill: var(--win-on);
+}
+.scene .led {
+  fill: #35d07f;
+}
+.scene .sign {
+  fill: #1f8a70;
+}
+.scene .sign-cross {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+}
+
+/* A building whose feeder is disconnected. */
+.scene .dead > :not(.off-mark) {
+  filter: brightness(0.55) saturate(0.35);
+}
+.scene .dead .led {
+  fill: var(--win-off);
+}
+.scene .off-mark {
+  display: none;
+}
+.scene .dead .off-mark {
+  display: inline;
+}
+.scene .off-mark circle {
+  fill: #d93a3a;
+  stroke: #fff;
+  stroke-width: 1;
+}
+.scene .off-mark path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Street */
+
+.scene .lamp-pole {
+  fill: none;
+  stroke: var(--metal);
+  stroke-width: 1.2;
+}
+.scene .lamp-head {
+  fill: var(--metal);
+}
+.scene .lamp-glow {
+  fill: #ffe7a8;
+  opacity: 0;
+}
+.scene .lamp.lit .lamp-head {
+  fill: var(--lamp);
+}
+.scene .lamp.lit .lamp-glow {
+  opacity: 0.18;
+}
+
+.scene .tram-body {
+  fill: var(--tram);
+}
+.scene .tram-skirt {
+  fill: var(--bldg-a);
+}
+.scene .tram-arm {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1;
+}
+.scene .wheel {
+  fill: var(--pile-coal);
+}
+
+/* Plants */
+
+.scene .kind-strip {
+  stroke: var(--ground);
+  stroke-width: 0.8;
+}
+.scene .blade,
+.scene .hub {
+  fill: var(--tower);
+}
+.scene .plant.idle .blade {
+  opacity: 0.55;
+}
+.scene .beacon {
+  fill: #e5484d;
+}
+.scene .dam-rib {
+  fill: none;
+  stroke: var(--metal);
+  stroke-width: 0.8;
+  opacity: 0.6;
+}
+.scene .dam-crest {
+  fill: none;
+  stroke: var(--tower);
+  stroke-width: 2;
+}
+.scene .foam {
+  fill: var(--foam);
+  opacity: 0;
+}
+.scene .panel {
+  fill: var(--panel);
+}
+.scene .panel-line {
+  fill: none;
+  stroke: var(--panel-line);
+  stroke-width: 0.5;
+}
+.scene .panel-leg {
+  fill: none;
+  stroke: var(--metal);
+  stroke-width: 1;
+}
+.scene .sunny .panel-line {
+  stroke: #fff;
+  stroke-width: 0.8;
+}
+
+.scene .plant[data-status="off"],
+.scene .plant[data-status="tripped"],
+.scene .plant[data-status="failed"] {
+  filter: saturate(0.5) brightness(0.86);
+}
+
+.scene .mark-ring,
+.scene .mark-warn {
+  display: none;
+}
+.scene .mark-ring {
+  fill: none;
+  stroke: #f0a202;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 3;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scene-spin 2.4s linear infinite;
+}
+.scene .mark-warn path:first-child {
+  fill: #d93a3a;
+  stroke: #fff;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+.scene .mark-bang {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.scene [data-status="starting"] .mark-ring,
+.scene [data-status="stopping"] .mark-ring {
+  display: inline;
+}
+.scene [data-status="tripped"] .mark-warn,
+.scene [data-status="failed"] .mark-warn {
+  display: inline;
+}
+.scene [data-status="tripped"] .mark,
+.scene [data-status="failed"] .mark {
+  /* Keep the warning at full strength on a dimmed plant. */
+  filter: saturate(2) brightness(1.16);
+}
+
+@keyframes scene-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smoke and steam */
+
+.scene .smoke {
+  opacity: 0;
+}
+.scene .puff {
+  fill: var(--smoke);
+  opacity: 0;
+  animation: scene-puff 3.6s linear infinite;
+}
+.scene .smoke-dark .puff {
+  fill: color-mix(in srgb, var(--smoke) 62%, #30343b);
+}
+.scene .smoke-light .puff {
+  fill: color-mix(in srgb, var(--smoke) 60%, #ffffff);
+}
+
+@keyframes scene-puff {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--drift, 20px), -48px) scale(2.3);
+    opacity: 0;
+  }
+}
+
+/* Storage and controllable loads */
+
+.scene .batt-track {
+  fill: var(--pile-coal);
+}
+.scene .batt-fill {
+  fill: var(--src-battery);
+}
+.scene .car {
+  opacity: 0;
+}
+.scene .plugged .car {
+  opacity: 1;
+}
+.scene .car-body {
+  fill: var(--car);
+}
+.scene .car-top {
+  fill: var(--bldg-c);
+}
+.scene .bay {
+  stroke: var(--road-line);
+  stroke-width: 0.8;
+}
+.scene .charger {
+  fill: var(--tower);
+}
+.scene .charge-light {
+  fill: var(--win-off);
+}
+.scene .charging .charge-light {
+  fill: #35d07f;
+}
+.scene .heat-glow {
+  fill: #f47230;
+  opacity: 0;
+}
+.scene .heating .heat-glow {
+  opacity: 0.55;
+}
+
+.scene .fence {
+  fill: var(--concrete);
+}
+.scene .lattice {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+.scene .wire {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 0.9;
+}
+.scene .flow {
+  fill: none;
+  stroke: var(--src-solar);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 13;
+  display: none;
+}
+.scene [data-flow="in"] .flow,
+.scene [data-flow="out"] .flow {
+  display: inline;
+  animation: scene-flow 0.9s linear infinite;
+}
+.scene [data-flow="in"] .flow {
+  animation-direction: reverse;
+}
+.scene [data-flow="fault"] .wire {
+  stroke: #d93a3a;
+  stroke-dasharray: 5 4;
+}
+
+@keyframes scene-flow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.scene.paused * {
+  animation-play-state: paused;
+}
+
+/* With motion turned off the moving parts are drawn standing still. */
+@media (prefers-reduced-motion: reduce) {
+  .scene .puff {
+    opacity: 0.6;
+  }
+  .scene .puff:nth-child(2) {
+    transform: translate(5px, -12px) scale(1.3);
+  }
+  .scene .puff:nth-child(3) {
+    transform: translate(11px, -25px) scale(1.7);
+    opacity: 0.4;
+  }
+  .scene .puff:nth-child(4) {
+    transform: translate(18px, -38px) scale(2.1);
+    opacity: 0.2;
+  }
+  .scene .drop,
+  .scene .flake {
+    transform: translateY(var(--y));
+  }
+}

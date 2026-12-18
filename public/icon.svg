@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>50 Hz</title>
+  <rect width="512" height="512" fill="#0d1218"/>
+  <path d="M96 330a160 160 0 0 1 320 0" fill="none" stroke="#2e3b4b" stroke-width="44" stroke-linecap="round"/>
+  <path d="M213 180a160 160 0 0 1 86 0" fill="none" stroke="#4fc57f" stroke-width="44" stroke-linecap="round"/>
+  <path d="M256 330L282 172" stroke="#ffcc33" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="256" cy="330" r="30" fill="#ffcc33"/>
+  <text x="256" y="446" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="76" fill="#e7ecf2">50 Hz</text>
+</svg>

@@ -1,0 +1,128 @@
+/*
+ * Design tokens. Light is the default; dark applies when the device asks for
+ * it, unless the player has picked a theme (data-theme on <html>).
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: #edf0f3;
+  --surface: #ffffff;
+  --surface-2: #f4f6f8;
+  --border: #d3d9e0;
+  --text: #16202b;
+  --muted: #566373;
+  --accent: #0a5fc4;
+  --accent-text: #ffffff;
+  --spark: #f5b700;
+  --spark-text: #2a2000;
+
+  --ok: #1b7f45;
+  --ok-soft: #d7efdf;
+  --warn: #a35f00;
+  --warn-soft: #fbe9c6;
+  --bad: #c0271f;
+  --bad-soft: #f9d9d6;
+
+  /*
+   * Energy sources, used in cards and charts. Seven hues in an order whose
+   * neighbours stay apart for colour-blind readers, plus two neutrals: coal
+   * (solid grey) and import (hatched grey). Checked with the dataviz palette
+   * validator against --surface in both themes; keep the stacking order in
+   * src/ui/balance.ts (SOURCE_ORDER) in step with it.
+   */
+  --src-nuclear: #6a4ce2;
+  --src-biomass: #008a17;
+  --src-coal: #5b6470;
+  --src-hydro: #257de0;
+  --src-gas: #f47230;
+  --src-wind: #00b894;
+  --src-solar: #f2a600;
+  --src-battery: #ee7fac;
+  --src-import: #8a94a3;
+  --demand-line: #16202b;
+  --grid: #e4e8ed;
+  --axis: #c2c9d2;
+
+  --radius: 10px;
+  --radius-small: 6px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 8%), 0 4px 16px rgb(16 24 40 / 8%);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tap: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1218;
+    --surface: #171f29;
+    --surface-2: #1e2834;
+    --border: #2e3b4b;
+    --text: #e7ecf2;
+    --muted: #95a3b4;
+    --accent: #73b4ff;
+    --accent-text: #06203f;
+    --spark: #ffcc33;
+    --spark-text: #2a2000;
+
+    --ok: #4fc57f;
+    --ok-soft: #173826;
+    --warn: #f1b445;
+    --warn-soft: #3d2e0f;
+    --bad: #ff7468;
+    --bad-soft: #451b18;
+
+    --src-nuclear: #9887ef;
+    --src-biomass: #0aac23;
+    --src-coal: #9aa3ae;
+    --src-hydro: #338ced;
+    --src-gas: #e76624;
+    --src-wind: #00a888;
+    --src-solar: #d28e05;
+    --src-battery: #e24d8b;
+    --src-import: #6f7a88;
+    --demand-line: #e7ecf2;
+    --grid: #263140;
+    --axis: #44505f;
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 16px rgb(0 0 0 / 35%);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1218;
+  --surface: #171f29;
+  --surface-2: #1e2834;
+  --border: #2e3b4b;
+  --text: #e7ecf2;
+  --muted: #95a3b4;
+  --accent: #73b4ff;
+  --accent-text: #06203f;
+  --spark: #ffcc33;
+  --spark-text: #2a2000;
+
+  --ok: #4fc57f;
+  --ok-soft: #173826;
+  --warn: #f1b445;
+  --warn-soft: #3d2e0f;
+  --bad: #ff7468;
+  --bad-soft: #451b18;
+
+  --src-nuclear: #9887ef;
+  --src-biomass: #0aac23;
+  --src-coal: #9aa3ae;
+  --src-hydro: #338ced;
+  --src-gas: #e76624;
+  --src-wind: #00a888;
+  --src-solar: #d28e05;
+  --src-battery: #e24d8b;
+  --src-import: #6f7a88;
+  --demand-line: #e7ecf2;
+  --grid: #263140;
+  --axis: #44505f;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 16px rgb(0 0 0 / 35%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}

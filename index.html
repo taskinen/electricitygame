@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>50 Hz</title>
+    <meta name="description" content="Keep a town's electricity grid in balance. A browser game about production, consumption and 50 hertz." />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#edf0f3" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Apply a chosen theme before the first paint. "auto" leaves it to the device.
+      try {
+        const saved = JSON.parse(localStorage.getItem('hz50.save') ?? '{}');
+        const theme = saved.settings?.theme;
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // No storage or a broken save: stay with the device setting.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>This game needs JavaScript. / Peli tarvitsee JavaScriptin.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
