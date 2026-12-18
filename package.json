@@ -1,0 +1,25 @@
+{
+  "name": "electricitygame",
+  "version": "1.0.0",
+  "description": "50 Hz: keep a town's electricity grid in balance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "biome check . && tsc --noEmit",
+    "format": "biome check --write .",
+    "tune": "VITE_TUNE=1 vitest run tests/tune.test.ts --silent=false"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "workbox-build": "7.4.1",
+    "workbox-window": "7.4.1"
+  }
+}
