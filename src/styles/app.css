@@ -583,18 +583,31 @@ input {
 
 /* On a phone: menu, clock and speed on the first row, weather and figures on the second. */
 @media (max-width: 699px) {
+  .topbar {
+    row-gap: 0;
+  }
+
+  /* Forces the row break: without it the weather slips onto the first row and squeezes the clock. */
+  .topbar::before {
+    content: "";
+    order: 1;
+    flex-basis: 100%;
+  }
+
   .clock {
     flex: 1;
   }
 
   .weather {
     order: 2;
+    margin-top: 6px;
   }
 
   .stats {
     order: 3;
     flex: 1;
     justify-content: flex-end;
+    margin-top: 6px;
   }
 }
 
